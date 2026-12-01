@@ -1,0 +1,163 @@
+{
+  "expected_epoch": 0,
+  "operator": "duty-desk",
+  "records": [
+    {
+      "key": "first",
+      "revision": 1,
+      "title": "旧城来信周末字幕场",
+      "body": "旧城来信周末字幕场。购票前核对字幕屏覆盖与预留座位区域。",
+      "region": "central",
+      "group": "main",
+      "roles": [],
+      "tags": [
+        "旧城来信",
+        "字幕场"
+      ],
+      "facets": {
+        "route": "board/near",
+        "class": "字幕场"
+      },
+      "starts": 11000,
+      "ends": 14700,
+      "attributes": {
+        "forecast": {
+          "schema": 2,
+          "observed_at": 11990,
+          "available": 0.5,
+          "confidence": 0.87
+        },
+        "clearance": "release-main",
+        "step_free": false,
+        "layout": {
+          "seat": [
+            0,
+            0,
+            0
+          ],
+          "screen": [
+            0,
+            10,
+            3
+          ],
+          "width": 2.3,
+          "dividers": [
+            {
+              "y": 7,
+              "left": 1,
+              "right": 3,
+              "height": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "private",
+      "revision": 1,
+      "title": "旧城来信侧厅加演字幕场",
+      "body": "旧城来信侧厅加演字幕场。购票前核对字幕屏覆盖与预留座位区域。\n内部协调记录待复核。",
+      "region": "central",
+      "group": "main",
+      "roles": [
+        "internal"
+      ],
+      "tags": [
+        "旧城来信",
+        "字幕场"
+      ],
+      "facets": {
+        "route": "board/near",
+        "class": "字幕场"
+      },
+      "starts": 11060,
+      "ends": 15200,
+      "attributes": {
+        "forecast": {
+          "schema": 1,
+          "observed_at": 11980,
+          "percent": 74
+        },
+        "clearance": "release-staff"
+      }
+    },
+    {
+      "key": "backup",
+      "revision": 1,
+      "title": "旧城来信周一复映字幕场",
+      "body": "旧城来信周一复映字幕场。购票前核对字幕屏覆盖与预留座位区域。\n备选项应由当班人员确认，接受现场更改。",
+      "region": "central",
+      "group": "side",
+      "roles": [],
+      "tags": [
+        "旧城来信",
+        "字幕场"
+      ],
+      "facets": {
+        "route": "board/near",
+        "class": "字幕场"
+      },
+      "starts": 11120,
+      "ends": 15700,
+      "attributes": {
+        "forecast": {
+          "schema": 2,
+          "observed_at": 11670,
+          "available": 0.7,
+          "confidence": 0.87
+        },
+        "clearance": "release-main"
+      }
+    },
+    {
+      "key": "unrelated",
+      "revision": 1,
+      "title": "远山灯火音响演示",
+      "body": "远山灯火音响演示。请携带当班签收记录。",
+      "region": "central",
+      "group": "studio",
+      "roles": [],
+      "tags": [
+        "远山灯火音响演示",
+        "字幕场"
+      ],
+      "facets": {
+        "route": "transfer",
+        "class": "字幕场"
+      },
+      "starts": 11180,
+      "ends": 16200,
+      "attributes": {
+        "forecast": {
+          "schema": 1,
+          "observed_at": 11980,
+          "percent": 74
+        }
+      }
+    }
+  ],
+  "policy": {
+    "aliases": {
+      "故城信": "旧城来信"
+    },
+    "selection": {},
+    "guard": {
+      "lead": 60,
+      "clearances": {
+        "release-main": {
+          "revision": 1,
+          "release_at": 11700
+        },
+        "release-staff": {
+          "revision": 1,
+          "release_at": 11700,
+          "roles": [
+            "internal"
+          ]
+        }
+      }
+    },
+    "signal": {},
+    "operation": {}
+  }
+}

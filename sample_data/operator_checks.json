@@ -1,0 +1,10 @@
+{
+  "accept": {
+    "step_free": "no"
+  },
+  "deny": {
+    "step_free": "yes"
+  },
+  "reason": "STEP_FREE_ROUTE_REQUIRED",
+  "evidence": "caption_angle"
+}

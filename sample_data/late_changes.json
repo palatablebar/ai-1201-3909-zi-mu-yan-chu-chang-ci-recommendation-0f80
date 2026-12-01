@@ -1,0 +1,71 @@
+{
+  "expected_epoch": 1,
+  "operator": "evening-desk",
+  "records": [
+    {
+      "key": "first",
+      "revision": 2,
+      "title": "旧城来信周末字幕场",
+      "body": "旧城来信周末字幕场。购票前核对字幕屏覆盖与预留座位区域。",
+      "region": "central",
+      "group": "main",
+      "roles": [],
+      "tags": [
+        "旧城来信",
+        "字幕场"
+      ],
+      "facets": {
+        "route": "board/near",
+        "class": "字幕场"
+      },
+      "starts": 11000,
+      "ends": 14700,
+      "attributes": {
+        "forecast": {
+          "schema": 3,
+          "observed_at": 12300,
+          "available": 0.88
+        },
+        "clearance": "release-main",
+        "step_free": false,
+        "layout": {
+          "seat": [
+            0,
+            0,
+            0
+          ],
+          "screen": [
+            0,
+            10,
+            3
+          ],
+          "width": 2.3,
+          "dividers": [
+            {
+              "y": 7,
+              "left": 1,
+              "right": 3,
+              "height": 2
+            }
+          ]
+        },
+        "last_verified": {
+          "observed_at": 11980,
+          "value": 0.47
+        }
+      }
+    },
+    {
+      "key": "delayed-error",
+      "title": "旧城来信周末字幕场",
+      "starts": 15001,
+      "ends": 15000
+    }
+  ],
+  "remove": [
+    {
+      "key": "unrelated",
+      "revision": 2
+    }
+  ]
+}
