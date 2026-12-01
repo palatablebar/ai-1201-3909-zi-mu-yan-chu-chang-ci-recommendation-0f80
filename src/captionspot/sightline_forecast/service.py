@@ -3,7 +3,7 @@ from dataclasses import replace
 import math
 
 from ..model import ContractError
-from .contracts import SignalPolicy
+from .contracts import SignalPolicy, WeightSummary
 from .versioned_codec import configure, pick_route, weight
 
 
@@ -16,21 +16,27 @@ def calibrate(snapshot, request, candidates, observations):
     limits = configure(policy)
     cohort = pick_route(request, observations, limits)
     report = Counter()
+    trusts = {}
     adjusted = []
     for candidate in candidates:
-        value, origin = weight(candidate.row, request, cohort, policy, limits)
+        value, origin, trust = weight(candidate.row, request, cohort, policy, limits)
         if not math.isfinite(value) or value < 0:
             raise ContractError('NON_FINITE_WEIGHT')
         report[origin] += 1
+        trusts[candidate.key] = trust
+        signal_note = {'type': 'signal', 'origin': origin, 'ticket_grade': trust.grade}
+        if trust.confidence is not None:
+            signal_note['confidence'] = round(float(trust.confidence), 7)
+        if trust.reason:
+            signal_note['confidence_reason'] = trust.reason
         adjusted.append(replace(candidate, signal=value,
-                                evidence=(*candidate.evidence, {'type': 'signal', 'origin': origin})))
-    return cohort, adjusted, dict(report)
+                                evidence=(*candidate.evidence, signal_note)))
+    return cohort, adjusted, WeightSummary.result(dict(report), adjusted, trusts), trusts
 
 
 def distribution(snapshot, request, hits, outcomes):
-    from .contracts import WeightSummary
-    cohort, scoring, origin = calibrate(snapshot, request, hits, outcomes)
-    return cohort, scoring, WeightSummary.result(origin, scoring)
+    cohort, scoring, summary, _ = calibrate(snapshot, request, hits, outcomes)
+    return cohort, scoring, summary
 
 
 def time_window(policy, at):

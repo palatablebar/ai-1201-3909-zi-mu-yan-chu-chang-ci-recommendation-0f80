@@ -10,8 +10,9 @@
 
 - 匹配现场或公开发放许可的版本与角色，并计算最迟可领时间。
 - 最长词典匹配保留字符跨度，候选按二元片段覆盖和近似短语排序。
-- 兼容百分比与带置信度的新格式，使用过去的核验数据保守兜底。在线得分是候选相关性与信号权重之积。`signals.origins` 声明各信号来源及退化原因计数。
-- 核验步行通道和字幕视角并投影遮挡平面。通过的条目在 `operator_check` 证据中附带该场景的计算结果。
+- 兼容百分比与带置信度的新格式，使用过去的核验数据保守兜底。在线得分是候选相关性与信号权重之积。`signals.origins` 声明各信号来源及退化原因计数，`signals.trust_grades` 给出 `trusted/weak/untrusted` 余票分级；回退、置信区间过宽或不兼容格式不得标记为可信。
+- 核验步行通道和字幕视角并投影遮挡平面。隔板完全挡住视线的场次移出队列；只压住字幕屏边缘的场次保留并按 `divider_edge_penalty` 实际降权，证据写入 `operator_check.caption_edge_obstructed`。通过的条目在 `operator_check` 证据中附带该场景的计算结果、余票分级和 `sightline_weak` 判定。
+- 不可靠余票（`weak`/`untrusted`）的最终分分别受 `weak_ticket_cap`、`untrusted_ticket_cap` 封顶，零偏角不得反超可信余票场次；余票与视线同时处于劣势的场次以 `WEAK_TICKET_AND_SIGHTLINE` 移出队列，而非仅靠地板分压低。
 - 按分数和修订号稳定排序，翻页游标绑定代际与请求身份。候选分数必须有限，`selection_metrics` 来自当前可见集合及最终展示条目。
 
 ## 返回状态

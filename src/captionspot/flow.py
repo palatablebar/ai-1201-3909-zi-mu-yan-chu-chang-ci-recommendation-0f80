@@ -6,7 +6,7 @@ from pathlib import Path
 from .model import Candidate, Conflict, Missing, Request, identifier, integer
 from .seat_editions.service import Catalog
 from .show_aliases.service import compile_index, inspect_query
-from .sightline_forecast.service import distribution, epoch_horizon, validate as signal_rules
+from .sightline_forecast.service import calibrate, epoch_horizon, validate as signal_rules
 from .matinee_cutoff.service import available, validate as validate_audience
 from .session_order.service import choose_with_metrics, validate as validate_panel
 from .booking_receipts.contracts import RunKey, rolling_funnel
@@ -27,15 +27,15 @@ def coordinates(book):
 
 
 def produce(snapshot, ask, journal):
-    inspection, excluded = available(snapshot,ask)
-    view = replace(snapshot,rows=inspection)
-    results, evidence = inspect_query(view,ask)
-    window = epoch_horizon(view,ask.at)
-    traffic = journal.observations(view.epoch,window['first_observation'],window['before'])
-    lane, scorecard, descriptions = distribution(view,ask,results,traffic)
-    plan, gates = assess(view,ask,scorecard,lane)
+    inspection, excluded = available(snapshot, ask)
+    view = replace(snapshot, rows=inspection)
+    results, evidence = inspect_query(view, ask)
+    window = epoch_horizon(view, ask.at)
+    traffic = journal.observations(view.epoch, window['first_observation'], window['before'])
+    lane, scorecard, descriptions, trusts = calibrate(view, ask, results, traffic)
+    plan, gates = assess(view, ask, scorecard, lane, trusts)
     reasons = dict(Counter(excluded)+Counter(gates))
-    output = choose_with_metrics(view,ask,lane,plan)
+    output = choose_with_metrics(view, ask, lane, plan)
     output['route'] = lane.lane
     output['observation_window'] = window
     output.update(digest=view.digest,search=evidence,at=ask.at,filtered=reasons,recalled=len(results),

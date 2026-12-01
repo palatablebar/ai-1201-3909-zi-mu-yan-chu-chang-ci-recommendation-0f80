@@ -3,6 +3,29 @@ from typing import Mapping
 
 from ..model import ContractError, integer, mapping, number
 
+TRUST_GRADES = frozenset({'trusted', 'weak', 'untrusted'})
+
+
+@dataclass(frozen=True)
+class TicketTrust:
+    """余票信号的可信度分级，供排序护栏防止零偏角反超高置信余票。"""
+    grade: str
+    origin: str
+    confidence: float | None
+    reason: str = ''
+
+    def __post_init__(self):
+        if self.grade not in TRUST_GRADES:
+            raise ContractError(f'ticket grade: {self.grade}')
+
+    @property
+    def reliable(self):
+        return self.grade == 'trusted'
+
+    @property
+    def weak_ticket(self):
+        return self.grade != 'trusted'
+
 
 @dataclass(frozen=True)
 class SignalPolicy:
@@ -49,12 +72,17 @@ class WeightSummary:
     fallback: int
     zero: int
     mass: float
+    trust_grades: Mapping = field(default_factory=dict)
 
     @classmethod
-    def result(cls, origins, adjusted):
+    def result(cls, origins, adjusted, trusts=None):
         from math import fsum
         real_sources = {'CALIBRATED_PROOF', 'TIME_DECAY', 'LOAD_MEDIAN', 'FEATURE_V1', 'FEATURE_V2', 'ASSIGNED_LANE'}
         flags = frozenset({'LANE_MISMATCH', 'NOT_EXPERIMENT_SPECIFIC'})
         degraded = sum(count for code, count in origins.items() if code not in real_sources and code not in flags)
+        grades = {'trusted': 0, 'weak': 0, 'untrusted': 0}
+        if trusts:
+            for trust in trusts.values():
+                grades[trust.grade] += 1
         return cls(dict(origins), len(adjusted), degraded, sum(hit.signal == 0 for hit in adjusted),
-                   round(fsum(hit.signal for hit in adjusted), 7))
+                   round(fsum(hit.signal for hit in adjusted), 7), grades)

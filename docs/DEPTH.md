@@ -27,5 +27,8 @@
 | TRAP-45 | 混合全角与表情的别名仍能回切原文 | `src/captionspot/show_aliases/service.py` | `tests/test_show_aliases.py::TestRetrieval::test_rewrite_offsets` |
 | TRAP-53 | 加入其他候选不改变已存在候选的信号 | `src/captionspot/sightline_forecast/service.py` | `tests/test_sightline_forecast.py::TestSignal::test_candidate_invariance_in_mixed_batch` |
 | TRAP-54 | 修改字典后下游不复用上一份索引 | `src/captionspot/show_aliases/service.py` | `tests/test_show_aliases.py::TestRetrieval::test_upstream_dictionary_replacement` |
+| TRAP-61 | 回退或宽区间余票靠零偏角反超高置信余票 | `src/captionspot/subtitle_sightlines/service.py` | `tests/test_queue_guards.py::TestAntiInversion` |
+| TRAP-62 | 隔板只挡字幕边缘却被当成完全遮挡或只改说明 | `src/captionspot/subtitle_sightlines/subtitle_sightlines_rules.py` | `tests/test_queue_guards.py::TestDividerObstruction` |
+| TRAP-63 | 余票与视线双劣势场次仍留在队列 | `src/captionspot/subtitle_sightlines/service.py` | `tests/test_queue_guards.py::TestDoubleWeakRemoval` |
 
 发布安装同一个版本的索引、信号、限制与排序策略。服务以一次读取获得内容和实时限制，每张回执记录使用的版本与激活代际。
